@@ -1,10 +1,9 @@
 import { MongoClient } from "mongodb";
 
+const uri = process.env.MONGODB_URI || "mongodb://localhost:27017/gradian_dummy";
 if (!process.env.MONGODB_URI) {
-  throw new Error('Invalid/Missing environment variable: "MONGODB_URI"');
+  console.warn("Warning: MONGODB_URI is not set. Using dummy connection for compilation purposes.");
 }
-
-const uri = process.env.MONGODB_URI;
 const options = {};
 
 let client: MongoClient;
